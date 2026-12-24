@@ -1,0 +1,248 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  width: 320px;
+  background: #090b16;
+  color: #f5f6ff;
+  font:
+    14px Arial,
+    sans-serif;
+  padding: 18px;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #8c4dff, #274cff);
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+}
+h1 {
+  font-size: 16px;
+  letter-spacing: 1.5px;
+  margin: 0;
+}
+header p {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #a9a9c8;
+  margin: 5px 0 0;
+}
+.status {
+  font-size: 11px;
+  line-height: 1.45;
+  color: #c8c9df;
+  background: #15182a;
+  border: 1px solid #292e50;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 13px;
+}
+.powers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.power {
+  border: 1px solid #30365c;
+  background: #12162a;
+  color: white;
+  border-radius: 11px;
+  padding: 12px 10px;
+  text-align: left;
+  cursor: pointer;
+  min-height: 91px;
+}
+.power:hover,
+.power.active {
+  border-color: #a36aff;
+  background: #21183d;
+}
+.power span {
+  display: block;
+  font-size: 20px;
+  margin-bottom: 7px;
+}
+.power b {
+  display: block;
+  font-size: 12px;
+}
+.power small {
+  display: block;
+  color: #aeb1cc;
+  font-size: 10px;
+  margin-top: 4px;
+}
+.power.off {
+  grid-column: span 2;
+  min-height: 55px;
+}
+.power.off span {
+  display: inline-block;
+  margin: 0 8px 0 0;
+}
+.power.off b {
+  display: inline;
+}
+.power.off small {
+  display: inline;
+  margin-left: 7px;
+}
+.hint {
+  font-size: 10px;
+  color: #aeb1cc;
+  line-height: 1.5;
+  margin: 14px 2px;
+}
+footer {
+  border-top: 1px solid #272b45;
+  padding-top: 10px;
+  color: #777d9d;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+
+body {
+  background: radial-gradient(circle at 50% -10%, #25215a, #090b16 65%);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+h1,
+.power b {
+  font-family: Bahnschrift, "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  font-stretch: condensed;
+  letter-spacing: 0.8px;
+}
+h1 {
+  font-size: 23px;
+  font-style: italic;
+}
+.power b {
+  font-size: 15px;
+}
+.logo {
+  animation: pulse 2.4s ease-in-out infinite;
+}
+.power {
+  --c: #a36aff;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+[data-effect="laser"] {
+  --c: #ff4438;
+}
+[data-effect="web"] {
+  --c: #bfe6ff;
+}
+[data-effect="mask"] {
+  --c: #6ff3ff;
+}
+.power:hover {
+  transform: translateY(-2px);
+  border-color: var(--c);
+}
+.power.active {
+  border-color: var(--c);
+  box-shadow:
+    0 0 16px -3px var(--c),
+    inset 0 0 22px -12px var(--c);
+}
+.power.active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    #ffffff30 50%,
+    transparent 65%
+  );
+  animation: sweep 2s linear infinite;
+  pointer-events: none;
+}
+.power:focus-visible {
+  outline: 2px solid var(--c);
+  outline-offset: 2px;
+}
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 20px #8c4dff;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Cards arrive one after another, and the emoji bounces when picked */
+.power {
+  animation: arrive 0.45s ease-out backwards;
+}
+.power:nth-child(2) {
+  animation-delay: 0.07s;
+}
+.power:nth-child(3) {
+  animation-delay: 0.14s;
+}
+.power:nth-child(4) {
+  animation-delay: 0.21s;
+}
+.power:nth-child(5) {
+  animation-delay: 0.28s;
+}
+.power.active span {
+  animation: bounce 0.9s ease-in-out infinite alternate;
+}
+.power:active {
+  transform: scale(0.94);
+}
+h1 {
+  background: linear-gradient(90deg, #fff, #a36aff, #4ee6d0, #fff) 0 0/300%;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shimmer 5s linear infinite;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.92);
+  }
+}
+@keyframes bounce {
+  to {
+    transform: translateY(-4px) rotate(-8deg);
+  }
+}
+@keyframes shimmer {
+  to {
+    background-position: 300% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after {
+    animation: none !important;
+  }
+}
