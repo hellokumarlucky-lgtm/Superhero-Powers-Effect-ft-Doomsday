@@ -1,3 +1,4 @@
+<img width="1808" height="1365" alt="architecture" src="https://github.com/user-attachments/assets/6ded5b82-3cc4-4eb0-b1cd-4553d7f1e221" />
 [super.md](https://github.com/user-attachments/files/36791196/super.md)
 # Ridohero webeffect by HAMFER
 
